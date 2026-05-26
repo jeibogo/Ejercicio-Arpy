@@ -12,10 +12,10 @@ format:
     colorlinks: true
 ---
 
-# Resultados de Retos en Notebook en ArcGIS
+# Resultados de Retos en Notebook con ArcGIS
 
 > # Nota:
-> Se cambió la ruta hacia la base de datos con la ruta del equipo.
+> Se cambió la ruta hacia la base de datos con la ruta del equipo. Originalmente se tenia una ruta en el root de windows. 
 
 # Inicializacion:
 
@@ -23,99 +23,99 @@ Se importan libreiras para uso de base de datos y para busquedad de rutas de arc
 
 ![inicializacion](inipy.PNG)
 
-# rerto 1
+# reto 1
 Se utilizan funicones para obtener los puntos en una lista. 
 
 ![obtencion de puntos y lineas utilizando listas](p1.PNG)
-# rerto 2
+# reto 2
 
 
 
 ![](p2.PNG)
 
-# rerto 3
+# reto 3
 ![](p3.PNG)
 
-# rerto 4
+# reto 4
 ![](p4.PNG)
 
-# rerto 5
+# reto 5
 ![](p5.PNG)
 
-# rerto 6
+# reto 6
 ![](p6.PNG)
 
-# rerto 7
+# reto 7
 ![](p7.PNG)
 
-# rerto 8
+# reto 8
 ![](p8.PNG)
 
-# rerto 9
+# reto 9
 ![](p9.PNG)
 
-# rerto 10
+# reto 10
 ![](p10.PNG)
 
-# rerto 11
+# reto 11
 ![](p11.PNG)
 
-# rerto 12
+# reto 12
 ![](p12.PNG)
 
-# rerto 13
+# reto 13
 ![](p13.PNG)
 
-# rerto 13
+# reto 13
 ![](p13B.PNG)
 
-# rerto 14
+# reto 14
 ![](p14.PNG)
 
-# rerto 15
+# reto 15
 ![](p15.PNG)
 
-# rerto 16
+# reto 16
 ![](p16.PNG)
 
-# rerto 17
+# reto 17
 ![](p17.PNG)
 
-# rerto 18
+# reto 18
 ![](p18.PNG)
 
-# rerto 19
+# reto 19
 ![](p19.PNG)
 
 # Resumen de Funciones del Script
 
 | Función | ¿Qué hace? | ¿Qué argumento se le alimentó? |
 | :--- | :--- | :--- |
-| `arcpy.ListFeatureClasses()` | [cite_start]Devuelve una lista de las clases de entidad en el workspace actual, permitiendo filtrar por tipo de geometría[cite: 1]. | `feature_type="Point"` |
-| `arcpy.Describe()` | [cite_start]Genera un objeto dinámico con propiedades detalladas de los datos, como el tipo de geometría o el sistema de coordenadas[cite: 1]. | `capa_puntos` |
-| `os.path.join()` | [cite_start]Une rutas de carpetas y archivos de forma segura dependiendo del sistema operativo[cite: 1]. | `gdb_path, "points_3857"` |
-| `arcpy.Exists()` | [cite_start]Función booleana que verifica si una ruta, capa o dato geográfico ya existe en el disco o la memoria[cite: 1]. | `dataset_completo` |
-| `arcpy.management.CreateFeatureDataset()` | [cite_start]Crea un nuevo contenedor de datos espaciales (Feature Dataset) en la base de datos[cite: 2]. | `gdb_path, dataset_name, spatial_reference=spatial_ref` |
-| `arcpy.ListFields()` | [cite_start]Devuelve una lista de objetos que representan los campos (columnas) contenidos en una capa o tabla[cite: 2]. | `"points_3857"` |
-| `arcpy.management.GetCount()` | [cite_start]Calcula y devuelve el número total de filas o entidades en una capa o tabla[cite: 3]. | `"points_3857"` |
-| `arcpy.management.Delete()` | [cite_start]Elimina de manera segura datos físicos en disco o capas temporales en la memoria[cite: 3]. | `capa_temporal` |
-| `arcpy.management.MakeFeatureLayer()` | [cite_start]Crea una capa virtual en memoria a partir de datos físicos, permitiendo hacer selecciones lógicas sobre ella[cite: 3]. | `capa_entrada, capa_temporal` |
-| `arcpy.management.SelectLayerByAttribute()` | [cite_start]Selecciona elementos de una capa basándose en una consulta lógica SQL[cite: 3]. | `"lyr_puntos", "NEW_SELECTION", clausula_sql` |
-| `arcpy.management.CopyFeatures()` | [cite_start]Exporta entidades espaciales (y su selección activa) a un nuevo archivo físico en el disco[cite: 4]. | `"lyr_puntos", salida_fisica` |
-| `arcpy.GetMessages()` | [cite_start]Extrae el texto detallado de advertencias o errores arrojados por las herramientas de geoprocesamiento nativas de Esri[cite: 5]. | `2` |
-| `arcpy.da.SearchCursor()` | [cite_start]Abre un cursor de solo lectura altamente optimizado para consultar filas e iterar sobre los registros de una capa[cite: 6]. | `capa, campos_analisis` |
-| `arcpy.da.FeatureClassToNumPyArray()` | [cite_start]Convierte las columnas de una capa espacial directamente a una matriz estructurada en la memoria de NumPy[cite: 9]. | `capa, campos_matriz` |
-| `np.nanmean()` | [cite_start]Función de NumPy que calcula el promedio matemático omitiendo explícitamente los valores nulos (NaN)[cite: 10]. | `velocidades` |
-| `np.isnan()` | [cite_start]Crea una máscara lógica de NumPy que detecta y aísla los valores nulos dentro de una matriz[cite: 11]. | `velocidades_originales` |
-| `np.mean()` | [cite_start]Función de NumPy para calcular el promedio matemático estándar sobre matrices numéricas purgadas[cite: 11]. | `velocidades_limpias` |
-| `arcpy.da.NumPyArrayToTable()` | [cite_start]Convierte una matriz almacenada en la memoria RAM en una tabla física indexada dentro de la Geodatabase[cite: 12]. | `matriz_datos, ruta_tabla_salida` |
-| `arcpy.da.UpdateCursor()` | [cite_start]Abre un cursor avanzado que permite leer y actualizar/corregir registros físicos directamente en la base de datos[cite: 12]. | `capa_edicion, campos_edicion` |
-| `arcpy.management.CreateTable()` | [cite_start]Crea una estructura de tabla vacía, ya sea en la base de datos o en la memoria RAM volátil[cite: 20]. | `"memory", nombre_tabla` |
-| `arcpy.management.AddField()` | [cite_start]Agrega una nueva columna definiendo su nombre, su tipo de dato y sus propiedades (ej. longitud)[cite: 20]. | `ruta_tabla_memoria, "bird_name", "TEXT", field_length=50` |
-| `arcpy.da.InsertCursor()` | [cite_start]Abre un cursor especial utilizado exclusivamente para inyectar o crear nuevas filas en una tabla existente[cite: 21]. | `ruta_tabla_memoria, campos_insertar` |
-| `arcpy.lr.MakeRouteEventLayer()` | [cite_start]Ejecuta el motor de Segmentación Dinámica (LRS) para localizar eventos tubulares a lo largo de rutas medidas[cite: 23]. | `in_routes=capa_rutas, route_id_field="bird_name", in_table=ruta_tabla_memoria, in_event_properties=propiedades_evento, out_layer=capa_virtual_lrs` |
-| `arcpy.management.CopyRows()` | [cite_start]Copia los registros de la tabla temporal a una ubicación física en la base de datos[cite: 24]. | `ruta_tabla_memoria, ruta_tabla_fisica` |
-| `arcpy.mp.Table()` | [cite_start]Instancia un objeto de tabla para poder manipularlo e insertarlo en el módulo cartográfico (TOC)[cite: 24]. | `ruta_tabla_fisica` |
-| `arcpy.mp.ArcGISProject()` | [cite_start]Referencia y conecta el script al archivo físico de proyecto abierto actualmente en ArcGIS Pro (.aprx)[cite: 18]. | `"current"` |
-| `os.makedirs()` | [cite_start]Crea un directorio en el sistema operativo, incluyendo las carpetas intermedias que sean necesarias[cite: 28]. | `directorio_salida` |
-| `os.path.exists()` | [cite_start]Valida si un directorio o ruta de archivo en específico ya existe dentro del sistema operativo de tu PC[cite: 28]. | `directorio_salida` |
+| `arcpy.ListFeatureClasses()` | Devuelve una lista de las clases de entidad en el workspace actual, permitiendo filtrar por tipo de geometría. | `feature_type="Point"` |
+| `arcpy.Describe()` | Genera un objeto dinámico con propiedades detalladas de los datos, como el tipo de geometría o el sistema de coordenadas. | `capa_puntos` |
+| `os.path.join()` | Une rutas de carpetas y archivos de forma segura dependiendo del sistema operativo. | `gdb_path, "points_3857"` |
+| `arcpy.Exists()` | Función booleana que verifica si una ruta, capa o dato geográfico ya existe en el disco o la memoria. | `dataset_completo` |
+| `arcpy.management.CreateFeatureDataset()` | Crea un nuevo contenedor de datos espaciales (Feature Dataset) en la base de datos. | `gdb_path, dataset_name, spatial_reference=spatial_ref` |
+| `arcpy.ListFields()` | Devuelve una lista de objetos que representan los campos (columnas) contenidos en una capa o tabla. | `"points_3857"` |
+| `arcpy.management.GetCount()` | Calcula y devuelve el número total de filas o entidades en una capa o tabla. | `"points_3857"` |
+| `arcpy.management.Delete()` | Elimina de manera segura datos físicos en disco o capas temporales en la memoria. | `capa_temporal` |
+| `arcpy.management.MakeFeatureLayer()` | Crea una capa virtual en memoria a partir de datos físicos, permitiendo hacer selecciones lógicas sobre ella. | `capa_entrada, capa_temporal` |
+| `arcpy.management.SelectLayerByAttribute()` | Selecciona elementos de una capa basándose en una consulta lógica SQL. | `"lyr_puntos", "NEW_SELECTION", clausula_sql` |
+| `arcpy.management.CopyFeatures()` | Exporta entidades espaciales (y su selección activa) a un nuevo archivo físico en el disco. | `"lyr_puntos", salida_fisica` |
+| `arcpy.GetMessages()` | Extrae el texto detallado de advertencias o errores arrojados por las herramientas de geoprocesamiento nativas de Esri. | `2` |
+| `arcpy.da.SearchCursor()` | Abre un cursor de solo lectura altamente optimizado para consultar filas e iterar sobre los registros de una capa. | `capa, campos_analisis` |
+| `arcpy.da.FeatureClassToNumPyArray()` | Convierte las columnas de una capa espacial directamente a una matriz estructurada en la memoria de NumPy. | `capa, campos_matriz` |
+| `np.nanmean()` | Función de NumPy que calcula el promedio matemático omitiendo explícitamente los valores nulos (NaN). | `velocidades` |
+| `np.isnan()` | Crea una máscara lógica de NumPy que detecta y aísla los valores nulos dentro de una matriz. | `velocidades_originales` |
+| `np.mean()` | Función de NumPy para calcular el promedio matemático estándar sobre matrices numéricas purgadas. | `velocidades_limpias` |
+| `arcpy.da.NumPyArrayToTable()` | Convierte una matriz almacenada en la memoria RAM en una tabla física indexada dentro de la Geodatabase. | `matriz_datos, ruta_tabla_salida` |
+| `arcpy.da.UpdateCursor()` | Abre un cursor avanzado que permite leer y actualizar/corregir registros físicos directamente en la base de datos. | `capa_edicion, campos_edicion` |
+| `arcpy.management.CreateTable()` | Crea una estructura de tabla vacía, ya sea en la base de datos o en la memoria RAM volátil. | `"memory", nombre_tabla` |
+| `arcpy.management.AddField()` | Agrega una nueva columna definiendo su nombre, su tipo de dato y sus propiedades (ej. longitud). | `ruta_tabla_memoria, "bird_name", "TEXT", field_length=50` |
+| `arcpy.da.InsertCursor()` | Abre un cursor especial utilizado exclusivamente para inyectar o crear nuevas filas en una tabla existente. | `ruta_tabla_memoria, campos_insertar` |
+| `arcpy.lr.MakeRouteEventLayer()` | Ejecuta el motor de Segmentación Dinámica (LRS) para localizar eventos tubulares a lo largo de rutas medidas. | `in_routes=capa_rutas, route_id_field="bird_name", in_table=ruta_tabla_memoria, in_event_properties=propiedades_evento, out_layer=capa_virtual_lrs` |
+| `arcpy.management.CopyRows()` | Copia los registros de la tabla temporal a una ubicación física en la base de datos. | `ruta_tabla_memoria, ruta_tabla_fisica` |
+| `arcpy.mp.Table()` | Instancia un objeto de tabla para poder manipularlo e insertarlo en el módulo cartográfico (TOC). | `ruta_tabla_fisica` |
+| `arcpy.mp.ArcGISProject()` | Referencia y conecta el script al archivo físico de proyecto abierto actualmente en ArcGIS Pro (.aprx). | `"current"` |
+| `os.makedirs()` | Crea un directorio en el sistema operativo, incluyendo las carpetas intermedias que sean necesarias. | `directorio_salida` |
+| `os.path.exists()` | Valida si un directorio o ruta de archivo en específico ya existe dentro del sistema operativo de tu PC. | `directorio_salida` |
